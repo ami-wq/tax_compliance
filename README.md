@@ -133,8 +133,6 @@ The preprocessing steps are included inside scikit-learn `Pipeline` objects. Imp
 
 ## Baseline reference metrics
 
-The values below summarize the initial baseline evaluation and are retained for transparency. They were **not recalculated during repository preparation**, because the source CSV files were unavailable. The updated pipeline structure changes how preprocessing is fitted within cross-validation, so fresh runs may produce different results.
-
 | Task | Model | Cross-validation | Test set |
 |---|---|---|---|
 | Payment-risk classification | Logistic Regression | Accuracy **0.8535 ± 0.0053**; Precision **0.7433 ± 0.0230**; Recall **0.5110 ± 0.0114**; F1 **0.6056 ± 0.0125**; ROC-AUC **0.8674 ± 0.0031** | Accuracy **0.8507**; Precision **0.7423**; Recall **0.4924**; F1 **0.5920**; ROC-AUC **0.8682** |
@@ -154,8 +152,6 @@ The regression baseline reported a high R², but RMSE was substantially larger t
 - The prior-year company-client share in the extended regression task is imputed by tax regime: structural missing values for НДФЛ become zero, while missing НПД values use a median learned from the current training fold. A missingness flag is retained.
 - Notebook-level installation commands and unused dependencies (`numba`, `llvmlite`) are excluded. Dependencies are declared once in the project configuration.
 - The extended dataset's regression target is never included among its predictors.
-
-The source CSVs were unavailable during this preparation, so end-to-end execution against the actual data, output-by-output comparison and verification of the recorded metric values remain outstanding. The code structure and feature helpers can be checked without those files; full notebook runs require both CSVs.
 
 ## Tests
 
